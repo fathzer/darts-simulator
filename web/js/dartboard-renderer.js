@@ -15,7 +15,8 @@ export class DartboardRenderer {
     initSVG() {
         this.svg = document.createElementNS(this.svgNS, 'svg');
         const radius = BOARD_SPECS.CATCH_RING_RADIUS;
-        this.svg.setAttribute('viewBox', `-${radius} -${radius} ${radius * 2} ${radius * 2}`);
+        const shadowOffset = 30;
+        this.svg.setAttribute('viewBox', `-${radius} -${radius} ${radius * 2} ${radius * 2 + shadowOffset}`);
         this.svg.setAttribute('width', '100%');
         this.svg.setAttribute('height', '100%');
         
@@ -47,6 +48,7 @@ export class DartboardRenderer {
     }
 
     renderBoard() {
+        this.drawShadowCircle(BOARD_SPECS.CATCH_RING_RADIUS);
         this.drawCircle(BOARD_SPECS.CATCH_RING_RADIUS, '#111111');
         this.drawCircle(BOARD_SPECS.DOUBLE_OUTER_RADIUS, '#191919');
 
@@ -75,6 +77,43 @@ export class DartboardRenderer {
         circle.setAttribute('r', radius);
         circle.setAttribute('fill', fill);
         this.boardGroup.appendChild(circle);
+    }
+
+    drawShadowCircle(radius) {
+        const circle = document.createElementNS(this.svgNS, 'circle');
+        circle.setAttribute('r', radius);
+        circle.setAttribute('fill', 'rgba(0, 0, 0, 0.5)');
+        circle.setAttribute('filter', 'url(#shadowFilter)');
+        this.boardGroup.appendChild(circle);
+
+        const defs = document.createElementNS(this.svgNS, 'defs');
+        const filter = document.createElementNS(this.svgNS, 'filter');
+        filter.setAttribute('id', 'shadowFilter');
+        filter.setAttribute('x', '-50%');
+        filter.setAttribute('y', '-50%');
+        filter.setAttribute('width', '200%');
+        filter.setAttribute('height', '200%');
+
+        const feGaussianBlur = document.createElementNS(this.svgNS, 'feGaussianBlur');
+        feGaussianBlur.setAttribute('in', 'SourceAlpha');
+        feGaussianBlur.setAttribute('stdDeviation', '12');
+
+        const feOffset = document.createElementNS(this.svgNS, 'feOffset');
+        feOffset.setAttribute('dx', '0');
+        feOffset.setAttribute('dy', '12');
+
+        const feMerge = document.createElementNS(this.svgNS, 'feMerge');
+        const feMergeNode1 = document.createElementNS(this.svgNS, 'feMergeNode');
+        const feMergeNode2 = document.createElementNS(this.svgNS, 'feMergeNode');
+        feMergeNode2.setAttribute('in', 'SourceGraphic');
+
+        feMerge.appendChild(feMergeNode1);
+        feMerge.appendChild(feMergeNode2);
+        filter.appendChild(feGaussianBlur);
+        filter.appendChild(feOffset);
+        filter.appendChild(feMerge);
+        defs.appendChild(filter);
+        this.svg.insertBefore(defs, this.boardGroup);
     }
 
     drawSector(rInner, rOuter, aStart, aEnd, fill) {

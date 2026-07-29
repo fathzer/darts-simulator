@@ -95,7 +95,7 @@ header {
 
 #dartboard-container {
     width: 100%;
-    max-width: 550px;
+    max-width: 650px;
     aspect-ratio: 1 / 1;
     cursor: crosshair;
 }

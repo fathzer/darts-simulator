@@ -132,8 +132,9 @@ class App {
         const precX = parseFloat(this.sliderX.value);
         const precY = parseFloat(this.sliderY.value);
 
-        const ev = ThrowSimulator.calculateExpectedValue(this.currentTargetCoord, precX, precY);
-        this.evValueEl.textContent = `${ev.toFixed(1)} pts`;
+        const evQmc = ThrowSimulator.calculateExpectedValueQMC(this.currentTargetCoord, precX, precY);
+        
+        this.evValueEl.textContent = `${evQmc.toFixed(1)} pts`;
     }
 
     handleThrow() {

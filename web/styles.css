@@ -97,9 +97,18 @@ header {
     margin-bottom: 1rem;
 }
 
-select, input[type="range"] {
+select {
     width: 100%;
     padding: 0.6rem;
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+input[type="range"] {
+    width: 100%;
+    padding: 0;
     border-radius: 6px;
     background-color: var(--bg-color);
     color: var(--text-color);

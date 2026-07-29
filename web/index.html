@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur de Fléchettes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 data-i18n="title">Simulateur de lancer de fléchettes</h1>
+        </header>
+
+        <main class="main-content">
+            <!-- Zone d'affichage de la cible -->
+            <section class="board-section">
+                <div id="dartboard-container"></div>
+            </section>
+
+            <!-- Panneau de contrôle -->
+            <section class="controls-section">
+                <div class="card">
+                    <h2 data-i18n="targetConfig">Configuration du visé</h2>
+                    
+                    <div class="control-group">
+                        <label for="target-mode" data-i18n="targetMode">Mode de visée :</label>
+                        <select id="target-mode">
+                            <option value="PRESET" data-i18n="modePreset">Secteur prédéfini</option>
+                            <option value="MANUAL" data-i18n="modeManual">Clic sur la cible</option>
+                        </select>
+                    </div>
+
+                    <!-- Groupe pour le mode prédéfini -->
+                    <div id="preset-controls">
+                        <div class="control-group">
+                            <label for="target-select" data-i18n="targetZone">Zone visée :</label>
+                            <select id="target-select"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="target-type" data-i18n="targetType">Type de zone :</label>
+                            <select id="target-type">
+                                <option value="SINGLE" data-i18n="typeSingle">Simple (Single)</option>
+                                <option value="DOUBLE" data-i18n="typeDouble">Double</option>
+                                <option value="TRIPLE" data-i18n="typeTriple">Triple</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Message d'aide pour le mode manuel -->
+                    <div id="manual-controls" class="info-box hidden" data-i18n="clickInstruction">
+                        Cliquez sur la cible pour placer le point de visée
+                    </div>
+
+                    <h3 data-i18n="precisionTitle">Précision du tir</h3>
+                    
+                    <div class="control-group">
+                        <label for="precision-x"><span data-i18n="precisionX">Précision H (X) :</span> <span id="val-x">70</span>%</label>
+                        <input type="range" id="precision-x" min="0" max="100" value="70">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="precision-y"><span data-i18n="precisionY">Précision V (Y) :</span> <span id="val-y">70</span>%</label>
+                        <input type="range" id="precision-y" min="0" max="100" value="70">
+                    </div>
+
+                    <!-- Espérance de gain théorique -->
+                    <div class="ev-box">
+                        <span data-i18n="expectedValue">Espérance de gain :</span>
+                        <strong id="ev-value">0.0 pts</strong>
+                    </div>
+
+                    <div class="actions">
+                        <button id="btn-throw" class="btn primary" data-i18n="btnThrow">Lancer la fléchette</button>
+                        <button id="btn-clear" class="btn secondary" data-i18n="btnClear">Effacer les fléchettes</button>
+                    </div>
+                </div>
+
+                <!-- Historique et statistiques -->
+                <div class="card scoreboard">
+                    <h2 data-i18n="resultsTitle">Résultats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item"><span data-i18n="lastResult">Dernier lancer :</span> <strong id="last-result">-</strong></div>
+                        <div class="stat-item"><span data-i18n="totalScore">Score total :</span> <strong id="total-points">0</strong></div>
+                        <div class="stat-item"><span data-i18n="throwCount">Nombre de lancers :</span> <strong id="throw-count">0</strong></div>
+                        <div class="stat-item"><span data-i18n="averageScore">Moyenne / lancer :</span> <strong id="average-points">0.00</strong></div>
+                    </div>
+                    
+                    <h3 data-i18n="historyTitle">Historique des tirs</h3>
+                    <ul id="throw-history" class="history-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

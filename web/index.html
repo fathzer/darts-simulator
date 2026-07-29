@@ -13,13 +13,30 @@
         </header>
 
         <main class="main-content">
-            <!-- Zone d'affichage de la cible -->
-            <section class="board-section">
-                <div class="board-content">
-                    <div id="dartboard-container"></div>
-                    <a href="https://github.com/fathzer/darts-simulator" class="project-url" target="_blank">github.com/fathzer/darts-simulator</a>
-                </div>
-            </section>
+            <div class="left-column">
+                <!-- Zone d'affichage de la cible -->
+                <section class="board-section">
+                    <div class="board-content">
+                        <div id="dartboard-container"></div>
+                        <a href="https://github.com/fathzer/darts-simulator" class="project-url" target="_blank">github.com/fathzer/darts-simulator</a>
+                    </div>
+                </section>
+
+                <!-- Zone Jouer -->
+                <section class="play-section card">
+                    <h2 data-i18n="playTitle">Jouer</h2>
+                    
+                    <div class="control-group">
+                        <label for="dart-count" data-i18n="dartCount">Nombre de fléchettes :</label>
+                        <input type="number" id="dart-count" min="1" max="10" value="1">
+                    </div>
+
+                    <div class="actions">
+                        <button id="btn-throw" class="btn primary" data-i18n="btnThrow">Lancer la fléchette</button>
+                        <button id="btn-clear" class="btn secondary" data-i18n="btnClear">Effacer les fléchettes</button>
+                    </div>
+                </section>
+            </div>
 
             <!-- Panneau de contrôle -->
             <section class="controls-section">
@@ -72,21 +89,6 @@
                     <div class="ev-box">
                         <span data-i18n="expectedValue">Espérance de gain :</span>
                         <strong id="ev-value">0.0 pts</strong>
-                    </div>
-                </div>
-
-                <!-- Zone Jouer -->
-                <div class="card play-section">
-                    <h2 data-i18n="playTitle">Jouer</h2>
-                    
-                    <div class="control-group">
-                        <label for="dart-count" data-i18n="dartCount">Nombre de fléchettes :</label>
-                        <input type="number" id="dart-count" min="1" max="10" value="1">
-                    </div>
-
-                    <div class="actions">
-                        <button id="btn-throw" class="btn primary" data-i18n="btnThrow">Lancer la fléchette</button>
-                        <button id="btn-clear" class="btn secondary" data-i18n="btnClear">Effacer les fléchettes</button>
                     </div>
                 </div>
 

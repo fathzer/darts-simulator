@@ -33,6 +33,7 @@ class App {
         this.labelX = document.getElementById('val-x');
         this.labelY = document.getElementById('val-y');
         this.evValueEl = document.getElementById('ev-value');
+        this.dartCountInput = document.getElementById('dart-count');
         
         this.btnThrow = document.getElementById('btn-throw');
         this.btnClear = document.getElementById('btn-clear');
@@ -140,12 +141,15 @@ class App {
     handleThrow() {
         const precX = parseFloat(this.sliderX.value);
         const precY = parseFloat(this.sliderY.value);
+        const dartCount = parseInt(this.dartCountInput.value) || 1;
 
-        const impact = ThrowSimulator.calculateImpact(this.currentTargetCoord, precX, precY);
-        const result = evaluatePoint(impact.x, impact.y);
+        for (let i = 0; i < dartCount; i++) {
+            const impact = ThrowSimulator.calculateImpact(this.currentTargetCoord, precX, precY);
+            const result = evaluatePoint(impact.x, impact.y);
 
-        this.renderer.addDartMarker(impact.x, impact.y);
-        this.updateScoreboard(result);
+            this.renderer.addDartMarker(impact.x, impact.y);
+            this.updateScoreboard(result);
+        }
     }
 
     updateScoreboard(result) {
